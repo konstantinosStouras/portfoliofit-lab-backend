@@ -116,3 +116,5 @@ exports.submitSurvey = functions.https.onCall(async (data, context) => {
 
   return { ok: true, alreadySubmitted: false };
 });
+
+exports.resumePlatformParticipant = require('firebase-functions/v2/https').onCall({region:'europe-west1',invoker:'public'},require('./platform-resume.cjs').handler({admin,db:admin.firestore(),HttpsError:require('firebase-functions/v2/https').HttpsError}));
